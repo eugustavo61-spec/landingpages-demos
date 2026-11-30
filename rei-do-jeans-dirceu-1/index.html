@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071311">
+  <meta name="description" content="Suas roupas preferidas agora mais perto de você, no coração do bairro Dirceu 1">
+  <title>Rei do jeans | loja de roupa</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071311;
+      --bg-soft: #0b1916;
+      --panel: rgba(15, 32, 28, .82);
+      --panel-solid: #10211d;
+      --line: rgba(184, 224, 207, .12);
+      --text: #f0f7f2;
+      --muted: #9aada4;
+      --green: #63f0b5;
+      --green-deep: #1dbb83;
+      --lime: #d7ff8b;
+      --green: #ef4d6e; --green-deep: #a51230; --lime: #eba684;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 82% 13%, rgba(35, 177, 123, .11), transparent 32rem),
+        radial-gradient(ellipse at 8% 55%, rgba(40, 132, 108, .08), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(rgba(196, 230, 211, .2) .65px, transparent .65px);
+      background-size: 24px 24px;
+      content: "";
+      opacity: .14;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(100% - 2.5rem, 1160px); margin-inline: auto; }
+    .reading-progress {
+      position: fixed;
+      z-index: 20;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green-deep), var(--lime));
+      box-shadow: 0 0 14px rgba(99, 240, 181, .7);
+    }
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(184, 224, 207, .08);
+      background: rgba(7, 19, 17, .76);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+      gap: .75rem;
+      color: var(--text);
+      font-size: .96rem;
+      font-weight: 760;
+      letter-spacing: -.025em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(99, 240, 181, .38);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(99, 240, 181, .19), rgba(99, 240, 181, .04));
+      color: var(--green);
+      box-shadow: inset 0 1px rgba(255,255,255,.1), 0 5px 24px rgba(21, 179, 122, .12);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-links { display: none; align-items: center; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: .72rem 1.12rem;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: linear-gradient(125deg, var(--green), #a7f5a1);
+      color: #062016;
+      font-size: .91rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 8px 26px rgba(46, 216, 151, .17), inset 0 1px rgba(255,255,255,.48);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 12px 32px rgba(46, 216, 151, .25); }
+    .button:focus-visible, .faq-question:focus-visible, a:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 4px;
+    }
+    .button svg { width: 17px; height: 17px; }
+    .button-small { min-height: 42px; padding: .55rem .9rem; font-size: .84rem; }
+    .button-outline {
+      border-color: var(--line);
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      box-shadow: inset 0 1px rgba(255,255,255,.035);
+    }
+    .button-outline:hover { border-color: rgba(99,240,181,.38); background: rgba(99,240,181,.06); }
+    .button-outline svg { color: var(--green); }
+    .hero { position: relative; padding-block: 4rem 5.2rem; }
+    .hero-grid { display: grid; align-items: center; gap: 2.5rem; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 1px; background: var(--green); content: ""; }
+    .local-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      margin: 1.4rem 0 0;
+      padding: .36rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.025);
+      color: #c1d0c8;
+      font-size: .75rem;
+    }
+    .local-pill svg { width: 14px; height: 14px; color: var(--green); }
+    h1 {
+      max-width: 760px;
+      margin: 1rem 0 1.1rem;
+      font-size: clamp(2.7rem, 10.2vw, 6.35rem);
+      font-weight: 760;
+      letter-spacing: -.075em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+    .headline-accent {
+      background: linear-gradient(105deg, var(--green) 12%, var(--lime) 85%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-description {
+      max-width: 570px;
+      margin: 0;
+      color: #a9bbb1;
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 1rem 1.35rem; margin-top: 1.65rem; color: #8fa49a; font-size: .78rem; }
+    .trust-item { display: inline-flex; align-items: center; gap: .42rem; }
+    .trust-item svg { width: 15px; height: 15px; color: var(--green); }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 300px;
+      place-items: center;
+      isolation: isolate;
+    }
+    .hero-orbit {
+      position: absolute;
+      width: min(77vw, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(99, 240, 181, .12);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 162, 116, .14), rgba(8, 24, 20, .04) 62%, transparent 70%);
+      box-shadow: inset 0 0 70px rgba(44, 178, 126, .05), 0 0 90px rgba(28, 173, 117, .08);
+    }
+    .hero-orbit::before, .hero-orbit::after {
+      position: absolute;
+      border: 1px solid rgba(99, 240, 181, .1);
+      border-radius: 50%;
+      content: "";
+      inset: 9%;
+    }
+    .hero-orbit::after { inset: 20%; }
+    .orbit-dot {
+      position: absolute;
+      top: 18%;
+      right: 12%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 22px 5px rgba(215,255,139,.45);
+    }
+    .preview-window {
+      position: relative;
+      width: min(100%, 370px);
+      overflow: hidden;
+      border: 1px solid rgba(190, 233, 209, .2);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(23, 48, 41, .96), rgba(9, 23, 19, .98));
+      box-shadow: 0 28px 90px rgba(0,0,0,.4), 0 0 60px rgba(34, 178, 122, .12), inset 0 1px rgba(255,255,255,.08);
+      transform: perspective(900px) rotateY(-7deg) rotateX(3deg);
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    }
+    .preview-window:hover { transform: perspective(900px) rotateY(0) rotateX(0) translateY(-5px); }
+    .window-bar { display: flex; height: 42px; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #527166; }
+    .window-dot:first-child { background: #ff887b; }
+    .window-dot:nth-child(2) { background: #e6bd64; }
+    .window-dot:nth-child(3) { background: #68d79b; }
+    .window-address { width: 52%; margin: 0 auto; padding: .25rem .55rem; border: 1px solid rgba(255,255,255,.06); border-radius: 6px; color: #8da49a; font-size: .57rem; text-align: center; }
+    .window-content { min-height: 235px; padding: 1.4rem; }
+    .window-kicker { color: var(--green); font-size: .56rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .window-title { max-width: 230px; margin: .55rem 0; font-size: 1.8rem; font-weight: 760; letter-spacing: -.06em; line-height: 1.08; }
+    .window-line { width: 86%; height: 6px; margin-top: .55rem; border-radius: 9px; background: rgba(188,214,199,.14); }
+    .window-line.short { width: 62%; }
+    .window-cta { display: inline-flex; margin-top: 1rem; padding: .48rem .7rem; border-radius: 7px; background: var(--green); color: #082117; font-size: .62rem; font-weight: 850; }
+    .window-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1rem; }
+    .window-card { height: 50px; border: 1px solid rgba(190,233,209,.1); border-radius: 8px; background: linear-gradient(145deg, rgba(111,224,171,.11), rgba(255,255,255,.025)); }
+    .floating-note {
+      position: absolute;
+      right: 0;
+      bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .7rem .8rem;
+      border: 1px solid rgba(190,233,209,.15);
+      border-radius: 12px;
+      background: rgba(10,27,22,.92);
+      box-shadow: 0 15px 40px rgba(0,0,0,.28);
+      color: #c6d6cc;
+      font-size: .68rem;
+      backdrop-filter: blur(12px);
+    }
+    .floating-icon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; background: rgba(99,240,181,.12); color: var(--green); }
+    .floating-icon svg { width: 16px; height: 16px; }
+    .floating-note strong { display: block; color: var(--text); font-size: .7rem; }
+    .section { padding-block: 4.2rem; }
+    .section-top { display: flex; flex-direction: column; gap: .85rem; margin-bottom: 1.8rem; }
+    .section-title { margin: .55rem 0 0; font-size: clamp(1.85rem, 6vw, 3.25rem); font-weight: 720; letter-spacing: -.06em; line-height: 1.08; text-wrap: balance; }
+    .section-description { max-width: 470px; margin: 0; color: var(--muted); font-size: .95rem; }
+    .service-grid { display: grid; gap: .8rem; }
+    .service-card {
+      position: relative;
+      min-height: 178px;
+      overflow: hidden;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(18,39,33,.88), rgba(11,25,21,.78));
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .service-card::after {
+      position: absolute;
+      right: -32px;
+      bottom: -48px;
+      width: 125px;
+      height: 125px;
+      border: 1px solid rgba(99,240,181,.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(99,240,181,.025), 0 0 0 32px rgba(99,240,181,.018);
+      content: "";
+      transition: transform .3s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(99,240,181,.31); background: linear-gradient(145deg, rgba(20,48,39,.96), rgba(11,25,21,.9)); }
+    .service-card:hover::after { transform: scale(1.15); }
+    .service-index { color: var(--green); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+    .service-arrow { position: absolute; top: 1.15rem; right: 1.15rem; color: #69877a; font-size: 1.05rem; }
+    .service-card p { position: relative; z-index: 1; max-width: 250px; margin: 2.2rem 0 0; font-size: 1.08rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.45; }
+    .local-band { padding-block: .6rem 3.7rem; }
+    .local-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 1.4rem;
+      border: 1px solid rgba(99,240,181,.17);
+      border-radius: 19px;
+      background: linear-gradient(110deg, rgba(24,78,58,.38), rgba(15,37,29,.7) 65%, rgba(21,63,48,.35));
+    }
+    .local-panel::after { position: absolute; top: -90px; right: -25px; width: 230px; height: 230px; border: 1px solid rgba(99,240,181,.12); border-radius: 50%; box-shadow: 0 0 0 28px rgba(99,240,181,.025), 0 0 0 56px rgba(99,240,181,.018); content: ""; }
+    .local-content { position: relative; z-index: 1; }
+    .local-content h2 { max-width: 580px; margin: .6rem 0 .45rem; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -.05em; line-height: 1.15; }
+    .local-content p { max-width: 580px; margin: 0; color: #a8bbb0; font-size: .9rem; }
+    .local-coordinate { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1rem; color: #d4e5d9; font-size: .76rem; }
+    .local-coordinate svg { width: 15px; height: 15px; color: var(--green); }
+    .faq-layout { display: grid; gap: 2rem; }
+    .faq-aside p { max-width: 350px; margin: .8rem 0 1.2rem; color: var(--muted); }
+    .faq-list { display: grid; gap: .65rem; }
+    .faq-item { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: rgba(16,33,29,.68); transition: border-color .2s ease, background .2s ease; }
+    .faq-item:has(.faq-question[aria-expanded="true"]) { border-color: rgba(99,240,181,.3); background: rgba(17,41,33,.82); }
+    .faq-question {
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .95rem 1rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: .91rem;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-toggle { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--green); font-size: 1.1rem; transition: transform .2s ease, background .2s ease; }
+    .faq-question[aria-expanded="true"] .faq-toggle { transform: rotate(45deg); background: rgba(99,240,181,.1); }
+    .faq-answer { padding: 0 1rem 1.1rem; color: var(--muted); font-size: .88rem; }
+    .faq-answer[hidden] { display: none; }
+    .contact-section { padding-block: 1rem 5rem; }
+    .contact-panel {
+      position: relative;
+      display: grid;
+      overflow: hidden;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(99,240,181,.22);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(45,180,126,.19), transparent 55%),
+        linear-gradient(120deg, #10271f, #0d1d19 65%);
+      box-shadow: 0 24px 65px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.04);
+    }
+    .contact-panel::after { position: absolute; top: -100px; right: 16%; width: 250px; height: 250px; border: 1px solid rgba(99,240,181,.12); border-radius: 50%; box-shadow: 0 0 0 24px rgba(99,240,181,.025), 0 0 0 48px rgba(99,240,181,.018); content: ""; }
+    .contact-copy, .contact-action { position: relative; z-index: 1; }
+    .contact-copy h2 { max-width: 600px; margin: .6rem 0 .5rem; font-size: clamp(1.9rem, 6vw, 3.4rem); font-weight: 740; letter-spacing: -.065em; line-height: 1.04; }
+    .contact-copy p { max-width: 530px; margin: 0; color: #a7bbb0; }
+    .contact-action { display: flex; align-items: center; }
+    .site-footer { padding-block: 1.4rem 2rem; border-top: 1px solid rgba(184,224,207,.08); color: #84998f; font-size: .78rem; }
+    .footer-row { display: flex; flex-direction: column; gap: .45rem; }
+    .footer-brand { color: #dce9e0; font-weight: 700; }
+    .site-footer p { margin: 0; }
+    .site-footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .service-card:nth-child(2) { transition-delay: .08s; }
+    .service-card:nth-child(3) { transition-delay: .16s; }
+    @media (min-width: 720px) {
+      .container { width: min(100% - 4rem, 1160px); }
+      .nav-links { display: flex; }
+      .hero { padding-block: 5.6rem 6.5rem; }
+      .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 2rem; }
+      .hero-art { min-height: 420px; }
+      .hero-orbit { width: min(39vw, 440px); }
+      .preview-window { width: min(100%, 390px); }
+      .floating-note { right: -1rem; bottom: 2.3rem; }
+      .section { padding-block: 5.3rem; }
+      .section-top { flex-direction: row; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.2rem; }
+      .section-description { padding-bottom: .2rem; }
+      .service-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .service-card { min-height: 210px; padding: 1.5rem; }
+      .service-card p { margin-top: 3.1rem; font-size: 1.18rem; }
+      .local-panel { padding: 2rem 2.2rem; }
+      .faq-layout { grid-template-columns: .8fr 1.2fr; gap: 4rem; }
+      .contact-panel { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding: 2.6rem 3rem; }
+      .footer-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
+    }
+    @media (min-width: 1000px) {
+      .hero { padding-top: 6.3rem; }
+      .hero-art { min-height: 470px; }
+      .preview-window { width: 410px; }
+      .window-content { min-height: 260px; padding: 1.6rem; }
+      .window-title { font-size: 2.05rem; }
+      .floating-note { right: -.5rem; }
+    }
+    @media (max-width: 400px) {
+      .container { width: min(100% - 1.6rem, 1160px); }
+      .nav .button-small { min-height: 39px; padding-inline: .7rem; font-size: .77rem; }
+      .hero { padding-top: 3rem; }
+      .hero-art { min-height: 275px; }
+      .preview-window { width: 94%; }
+      .floating-note { right: -.25rem; bottom: .7rem; }
+      .contact-panel { padding: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Rei do jeans — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 4l7 13.5h-5.3L12 13.8l-1.7 3.7H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>Rei do jeans</span>
+      </a>
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <a class="button button-small" href="https://wa.me/?text=Olá" target="_blank" rel="noopener noreferrer">
+        Fale conosco
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero container" id="inicio">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">loja de roupa</span>
+          <div class="local-pill">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+            dirceu 1 · Teresina, Piauí
+          </div>
+          <h1>Bem-vindo ao Rei do Jeans</h1>
+          <p class="hero-description">Suas roupas preferidas agora mais perto de você, no coração do bairro Dirceu 1</p>
+          <div class="hero-actions">
+            <a class="button" href="https://wa.me/?text=Olá" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.7 1.3 1.7 2.2 3 2.8l.7-.8c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.4.3.7-.2.8-.9 1.6-1.8 1.8-1 .2-2.7-.3-4.6-1.9-1.8-1.5-2.8-3.5-2.9-4.4-.1-.8.5-1.7 1.3-2.1Z" fill="currentColor"/></svg>
+              Chamar no WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-outline" href="https://www.instagram.com/reidojeanspi/" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Atendimento próximo</span>
+            <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Feito para você</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit"><span class="orbit-dot"></span></div>
+          <div class="preview-window">
+            <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="window-address">experiência local</span></div>
+            <div class="window-content">
+              <div class="window-kicker">dirceu 1 · TERESINA</div>
+              <div class="window-title">Rei do jeans</div>
+              <div class="window-line"></div>
+              <div class="window-line short"></div>
+              <span class="window-cta">Vamos conversar ↗</span>
+              <div class="window-cards"><span class="window-card"></span><span class="window-card"></span><span class="window-card"></span></div>
+            </div>
+          </div>
+          <div class="floating-note">
+            <span class="floating-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9 12l3.5 3.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Presença digital</strong>mais perto dos seus clientes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section container" id="servicos">
+      <div class="section-top reveal">
+        <div><span class="eyebrow">O que fazemos</span><h2 class="section-title">Tudo pensado para<br>uma boa experiência.</h2></div>
+        <p class="section-description">Conheça os serviços e encontre a solução certa para você. Atendimento com cuidado, aqui mesmo em Teresina.</p>
+      </div>
+      <div class="service-grid"><article class="service-card"><span class="service-index">SERVIÇO 01</span><span class="service-arrow" aria-hidden="true">↗</span><p>Atendimento direto com nossas equipes especializadas</p></article>
+<article class="service-card"><span class="service-index">SERVIÇO 02</span><span class="service-arrow" aria-hidden="true">↗</span><p>Recebimento e processamento de pedidos online</p></article>
+<article class="service-card"><span class="service-index">SERVIÇO 03</span><span class="service-arrow" aria-hidden="true">↗</span><p>Consulta sobre disponibilidade de produtos</p></article>
+<article class="service-card"><span class="service-index">SERVIÇO 04</span><span class="service-arrow" aria-hidden="true">↗</span><p>Suporte ao cliente através de canais de comunicação acessíveis</p></article></div>
+    </section>
+    <section class="local-band container reveal" id="sobre">
+      <div class="local-panel">
+        <div class="local-content">
+          <span class="eyebrow">Comércio local, conexão real</span>
+          <h2>De dirceu 1 para toda Teresina.</h2>
+          <p>Uma experiência digital simples e direta para você conhecer melhor o negócio, descobrir os serviços e falar com quem entende do assunto.</p>
+          <span class="local-coordinate">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+            Teresina — PI, Brasil
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="section container" id="faq">
+      <div class="faq-layout">
+        <div class="faq-aside reveal">
+          <span class="eyebrow">Estamos por aqui</span>
+          <h2 class="section-title">Ficou com alguma dúvida?</h2>
+          <p>Confira as respostas mais comuns. Se preferir, nossa equipe pode ajudar diretamente.</p>
+          <a class="button button-outline" href="https://wa.me/?text=Olá" target="_blank" rel="noopener noreferrer">Pergunte pelo WhatsApp</a>
+        </div>
+        <div class="faq-list"><article class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-1"><span>Como faço para fazer um pedido?</span><span class="faq-toggle" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-resposta-1" hidden><p>Você pode entrar em contato com nossas atendentes através dos canais disponíveis. Elas ajudarão você com toda a informação que precisar sobre nossos produtos e realizarão seu pedido com atenção.</p></div></article>
+<article class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-2"><span>Vocês fazem entregas?</span><span class="faq-toggle" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-resposta-2" hidden><p>Converse com nossas atendentes sobre as possibilidades de entrega e formas de recebimento que melhor se adequam à sua necessidade.</p></div></article>
+<article class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-3"><span>Onde vocês estão localizados?</span><span class="faq-toggle" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-resposta-3" hidden><p>O Rei do Jeans fica no bairro Dirceu 1, em Teresina. Visite nossa loja física ou entre em contato para agendar uma visita.</p></div></article></div>
+      </div>
+    </section>
+    <section class="contact-section container reveal" id="contato">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <span class="eyebrow">Seu próximo passo</span>
+          <h2>Vamos encontrar o que você procura?</h2>
+          <p>Chame a equipe no WhatsApp. Um atendimento próximo começa com uma conversa.</p>
+        </div>
+        <div class="contact-action">
+          <a class="button" href="https://wa.me/?text=Olá" target="_blank" rel="noopener noreferrer">
+            Falar com a equipe
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p><span class="footer-brand">Rei do jeans</span> · Teresina, Piauí</p>
+      <p>Prévia por <a href="https://github.com/" rel="noopener noreferrer">gst_landingpages</a> · Pode ser hospedada no domínio próprio do cliente.</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const progress = document.querySelector(".reading-progress");
+      const updateProgress = () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", () => {
+          const expanded = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!expanded));
+          document.getElementById(button.getAttribute("aria-controls")).hidden = expanded;
+        });
+      });
+
+      const revealItems = document.querySelectorAll(".reveal, .service-card, .faq-item");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => {
+          item.classList.add("reveal");
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
