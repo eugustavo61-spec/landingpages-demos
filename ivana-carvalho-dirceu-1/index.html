@@ -16,7 +16,7 @@
       --line: rgba(148, 163, 184, .17);
       --text: #f2f6ff;
       --muted: #94a3b8;
-      --accent: #ff5252; --accent-bright: #ffa3a3; --accent-rgb: 255, 82, 82; --accent-secondary: #ffa3a3; --accent-secondary-bright: #ffa3a3; --accent-secondary-rgb: 255, 163, 163;
+      --accent: #f655ab; --accent-bright: #faa8d4; --accent-rgb: 246, 85, 171; --accent-secondary: #faa8d4; --accent-secondary-bright: #faa8d4; --accent-secondary-rgb: 250, 168, 212;
       --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-family: var(--font);
       font-synthesis: none;
@@ -352,10 +352,24 @@
     .footer-brand { color: var(--text); font-weight: 700; }
     .site-footer p { margin: 0; }
     .site-footer a { color: var(--accent-bright); font-weight: 700; text-decoration: none; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .service-card:nth-child(2) { transition-delay: .08s; }
-    .service-card:nth-child(3) { transition-delay: .16s; }
+    @keyframes hero-copy-enter {
+      from { opacity: 0; transform: translate3d(0, 20px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes hero-art-enter {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes reveal-enter {
+      from { opacity: 0; transform: translate3d(0, 20px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    body.motion-enabled .hero-copy { animation: hero-copy-enter .72s cubic-bezier(.2,.7,.2,1) .04s both; }
+    body.motion-enabled .hero-art { animation: hero-art-enter .88s cubic-bezier(.2,.7,.2,1) .12s both; }
+    body.motion-enabled .reveal:not(.is-visible) { opacity: 0; transform: translate3d(0, 18px, 0); }
+    body.motion-enabled .reveal.is-visible {
+      animation: reveal-enter .68s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms) backwards;
+    }
     body[data-model="boutique"] h1,
     body[data-model="boutique"] .section-title,
     body[data-model="boutique"] .contact-copy h2 {
@@ -446,7 +460,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      body.motion-enabled .reveal:not(.is-visible) { opacity: 1; transform: none; }
+      body.motion-enabled .hero-copy, body.motion-enabled .hero-art { animation: none; }
     }
     .service-photo { display: none; }
     .service-card-content { position: relative; z-index: 1; }
@@ -616,7 +631,7 @@
               Chamar no WhatsApp
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="button button-outline" href="https://www.instagram.com/ivanacarvalho_makeup/" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+            
           </div>
           <div class="trust-row">
             <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Atendimento próximo</span>
@@ -777,8 +792,20 @@
         });
       });
 
-      const revealItems = document.querySelectorAll(".reveal, .service-card, .faq-item");
-      if ("IntersectionObserver" in window) {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion) document.body.classList.add("motion-enabled");
+
+      document.querySelectorAll(".service-grid, .photo-gallery, .contact-card-grid, .faq-list")
+        .forEach((group) => {
+          Array.from(group.children).forEach((item, index) => {
+            item.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 80}ms`);
+          });
+        });
+
+      const revealItems = document.querySelectorAll(
+        ".reveal, .service-card, .faq-item, .gallery-item, .contact-card",
+      );
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver((entries, currentObserver) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -792,7 +819,9 @@
           observer.observe(item);
         });
       } else {
-        revealItems.forEach((item) => item.classList.add("is-visible"));
+        revealItems.forEach((item) => {
+          item.classList.add("reveal", "is-visible");
+        });
       }
     })();
   </script>
