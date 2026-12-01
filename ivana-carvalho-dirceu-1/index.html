@@ -45,6 +45,8 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     body {
+      position: relative;
+      isolation: isolate;
       min-width: 320px;
       margin: 0;
       overflow-x: hidden;
@@ -59,12 +61,56 @@
       position: fixed;
       z-index: -1;
       inset: 0;
-      background-image: radial-gradient(rgba(var(--accent-rgb), .2) .65px, transparent .65px);
-      background-size: 24px 24px;
+      background-image: radial-gradient(rgba(var(--accent-rgb), .42) .9px, transparent .9px);
+      background-size: 34px 34px;
       content: "";
-      opacity: .14;
+      opacity: .22;
       pointer-events: none;
       mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    .ambient-background { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .ambient-orb {
+      position: absolute;
+      width: clamp(280px, 42vw, 560px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: .42;
+      mix-blend-mode: screen;
+    }
+    .ambient-orb-primary {
+      top: 4%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), .82), rgba(var(--accent-rgb), .28) 32%, transparent 70%);
+    }
+    .ambient-orb-secondary {
+      right: -8%;
+      bottom: -18%;
+      background: radial-gradient(circle, rgba(var(--accent-secondary-rgb), .78), rgba(var(--accent-secondary-rgb), .24) 34%, transparent 70%);
+    }
+    @keyframes ambient-texture-drift {
+      to { background-position: 34px 34px; }
+    }
+    @keyframes ambient-orb-first {
+      0% { transform: translate3d(-16%, -12%, 0) scale(.84); }
+      50% { transform: translate3d(14%, 11%, 0) scale(1.16); }
+      100% { transform: translate3d(-5%, 16%, 0) scale(.92); }
+    }
+    @keyframes ambient-orb-second {
+      0% { transform: translate3d(15%, 12%, 0) scale(1.12); }
+      50% { transform: translate3d(-14%, -11%, 0) scale(.84); }
+      100% { transform: translate3d(6%, -15%, 0) scale(1.08); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before { animation: ambient-texture-drift 12s linear infinite; }
+      .ambient-orb-primary {
+        will-change: transform;
+        animation: ambient-orb-first 8s ease-in-out infinite alternate;
+      }
+      .ambient-orb-secondary {
+        will-change: transform;
+        animation: ambient-orb-second 11s ease-in-out -5s infinite alternate;
+      }
     }
     a { color: inherit; }
     button { font: inherit; }
@@ -551,6 +597,7 @@
     body[data-model="portfolio"] #contato { order: 6; }
     body[data-model="portfolio"] .hero-grid { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 1.2rem; }
     body[data-model="portfolio"] .hero-copy { order: 1; align-self: end; padding-bottom: 2rem; }
+    body[data-model="portfolio"] h1 { font-size: clamp(2.7rem, 6vw, 5rem); }
     body[data-model="portfolio"] .hero-art { order: 2; }
     body[data-model="portfolio"] .hero-photo { height: 560px; border-radius: 6px 120px 6px 6px; }
     body[data-model="portfolio"] .contact-card-grid { position: absolute; right: 1rem; bottom: 1rem; width: min(55%, 380px); }
@@ -559,6 +606,12 @@
     @media (min-width: 720px) {
       body[data-model="magazine"] .contact-card-grid { display: grid; }
       body[data-model="natural"] .hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+    }
+    @media (min-width: 720px) and (max-width: 1099px) {
+      body[data-model="portfolio"] .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+      body[data-model="portfolio"] .hero-copy { max-width: 760px; padding-bottom: 0; }
+      body[data-model="portfolio"] .hero-art { width: 100%; max-width: 900px; min-height: 0; margin-inline: auto; }
+      body[data-model="portfolio"] .hero-photo { height: clamp(320px, 45vw, 460px); border-radius: 6px 90px 6px 6px; }
     }
     @media (min-width: 1000px) {
       body[data-model="lateral"] .site-header { position: fixed; inset: 0 auto 0 0; display: flex; width: 252px; height: 100vh; border-right: 1px solid var(--line); border-bottom: 0; }
@@ -593,6 +646,10 @@
   </style>
 </head>
 <body data-model="portfolio" data-site="essencial">
+  <div class="ambient-background" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-primary"></span>
+    <span class="ambient-orb ambient-orb-secondary"></span>
+  </div>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="container nav" aria-label="Navegação principal">
