@@ -30,11 +30,13 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 **Ótica:** 5766609, 5201993, 5201936, 5202049, 5201931, 5621834
 
-**Barbearia:** 3998395, 1813272, 9992820, 19028071, 7697319, 4351726, 9690289
+**Barbearia:** 3998395, 1813272, 9992820, 19028071, 7697319, 4351726, 9690289. Evite 9992820 (avental com nome de outra barbearia).
 
 **Salão de beleza / cabelo:** 20224385, 20894394, 7750115, 7755663
 
 **Padaria / confeitaria:** 3341067, 27165968, 33574700, 30826792, 37421221, 20140442
+
+**Bolos / confeitaria (bolos e tortas, sem pão):** 291528, 132694, 140831, 2144112, 3026804, 806363, 433527 (horizontais) · 1854652, 1721932, 4110003, 3992133, 6133309, 2067396 (verticais). Na lista de padaria acima, evite 3341067 (letreiro de outra loja na vitrine).
 
 **Oficina mecânica / autopeças:** 15489247, 8985517, 3807799, 39062395, 37809582, 30587049
 
