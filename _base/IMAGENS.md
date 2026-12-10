@@ -22,7 +22,7 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 ## Fotos testadas por segmento
 
-**Academia / crossfit / musculação:** 39259261, 19722863, 30284373, 31849596, 6389856
+**Academia / crossfit / musculação:** 19722863, 40371848, 9545914, 40371838, 40371847, 3757370 (horizontais) · 39259261, 30284373, 31849596, 6389856, 29526371, 29526372, 4162485, 3757943, 35649992, 2475875 (verticais)
 
 **Açaí / sorveteria / lanches saudáveis:** 6637835, 8230020, 8230032, 12273052, 37789425, 29173451, 2173772
 
@@ -43,3 +43,16 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 **Hamburgueria / lanchonete:** 12034622, 17933016, 14516856, 17518459, 21820165, 18713429, 1199960
 
 **Manicure / esmalteria / estética:** 19239100, 14267564, 14267567, 29877720
+
+**Pet shop / banho e tosa:** 6131163, 6222967, 485294 (horizontais) · 6131155, 6131156, 6131157, 6131158, 6131159, 6131161, 6131162 (verticais)
+
+**Pilates / fisioterapia / estúdio:** 36833354, 11036670, 18136885, 25596671 (horizontais) · 25599821, 33360086 (verticais). Não use 31509827 e 31509828: aparece o logo de outro estúdio.
+
+**Lutas / muay thai / boxe:** 5750838, 2628210, 5750947, 40362308 (horizontais) · 8612586 (vertical)
+
+**Dança / zumba:** 4090009
+
+## Fotos para o hero
+
+O hero, a vitrine e o CTA final pedem foto **horizontal**. Fotos verticais funcionam melhor no "Sobre", nos cards e na galeria.
+Antes de usar, olhe a foto: nada de logo, nome de outra empresa ou texto grande aparecendo.

@@ -109,3 +109,17 @@ fotos novas. Escolha fotos que conversem entre si (mesma luz e paleta) e com a c
 - [ ] Hero, vitrine e CTA final legíveis (texto branco sobre foto com degradê)
 - [ ] Links de WhatsApp (`https://wa.me/55DDDNUMERO`) e Instagram corretos
 - [ ] Direção (A/B/C) e fontes diferentes dos outros demos do mesmo dia
+
+---
+
+## 6. Texturas e cor (post "Creative websites for designers": Tooooools, Pryzm, Khroma, Uncut)
+
+- **Grão lo-fi (`.grao`):** ruído sutil animado por cima de fotos e degradês. Já vem no hero, no
+  "Como funciona" e no CTA final. Dá o acabamento "filme" dos sites de designer.
+- **Aurora (`.aurora`):** fundo de degradê de malha desfocado com --marca e --acento, mexendo devagar.
+  Use em 1 seção por página (no modelo, "Como funciona"). Na direção B fica mais forte.
+- **Paleta:** escolha --marca e --acento como par que conversa (a ideia do Khroma): um tom forte da
+  loja e um acento quente ou complementar. Teste o contraste do texto sobre os dois.
+- **Fontes com personalidade (espírito do Uncut, mas pelo Google Fonts):** Bricolage Grotesque,
+  Unbounded, Syne, Familjen Grotesk, Big Shoulders Display, Anton, Bebas Neue, Archivo, Sora,
+  Space Grotesk, Outfit, Fraunces e Instrument Serif (itálicos). Varie entre os demos do dia.
