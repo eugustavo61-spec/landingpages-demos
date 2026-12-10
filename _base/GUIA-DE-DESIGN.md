@@ -5,25 +5,31 @@ Ele resume o que funciona nas referências escolhidas pelo Gustavo. **Não copie
 textos, logos ou imagens desses sites: use só os princípios.
 
 Referências: motionsites.ai · bdsn.club · brand.dropbox.com/color · eszterbial.com ·
-apple.com · unseen.co · rive.app · uncommondesign.group
+apple.com · unseen.co · rive.app · uncommondesign.group · dois Reels enviados pelo Gustavo
+(hero cinematográfico com foto em tela cheia e nome gigante por cima; produto que cresce
+conforme a rolagem; rolagem suave).
 
 ---
 
 ## 1. Regras que valem para todo demo
 
 1. **Mobile primeiro.** O dono da loja abre o link pelo Instagram, no celular. Teste em 375 px antes de tudo.
-2. **Tipografia é o visual principal.** Títulos enormes, tracking negativo, poucas palavras. O site
-   precisa impressionar mesmo sem fotos (não usamos fotos da loja).
+2. **Fotos grandes e chamativas + tipografia enorme.** O site tem que impressionar nos primeiros
+   2 segundos: foto do segmento em tela cheia no hero, com o nome da loja gigante por cima.
+   Mínimo de 6 fotos por demo, todas do banco em `_base/IMAGENS.md` (Pexels).
 3. **Uma ideia por tela.** Seções altas e respiradas (padding vertical de 96 a 160 px no desktop,
    64 a 96 px no celular), cada uma com um título curto e uma ação.
-4. **Movimento discreto e rápido:** revelar elementos ao rolar, faixa de texto correndo (marquee)
-   e hover nos cards. Nada que trave o celular. Sempre respeite `prefers-reduced-motion`.
+4. **Movimento cinematográfico, mas leve:** zoom lento na foto do hero, rolagem suave (Lenis),
+   fotos que aparecem com efeito cortina, parallax, vitrine que cresce com a rolagem e marquee.
+   Nada que trave o celular. Sempre respeite `prefers-reduced-motion`.
 5. **CTA sempre à mão:** botão de WhatsApp fixo no canto no celular, e "Falar no WhatsApp" no hero.
 6. **Cor com intenção (princípio Dropbox):** 1 cor principal da loja + neutros + no máximo 1 acento.
    A cor sai da identidade da loja (cor do logo/Instagram) ou do segmento. Contraste mínimo WCAG AA.
-7. **Sem libs pesadas.** Um único `index.html` com CSS e JS internos. Pode usar Google Fonts.
+7. **Sem libs pesadas.** Um único `index.html` com CSS e JS internos. Pode usar Google Fonts e o
+   Lenis pelo jsDelivr (já está no modelo).
 8. **Honestidade:** faixa "Proposta de site criada por Gustavo Rubens — demonstração" no topo,
    `<meta name="robots" content="noindex">`, nada de depoimentos, notas, preços ou prêmios inventados.
+   Rodapé com "Fotos ilustrativas: Pexels". Nunca use fotos do Instagram/Google da loja.
 
 ---
 
@@ -65,29 +71,32 @@ Varie entre as direções e as fontes de um dia para o outro. Dois demos do mesm
 
 ---
 
-## 3. Estrutura de seções
+## 3. Estrutura de seções (é a ordem do `_base/index.html`)
 
 1. Faixa de demonstração (fina, fixa no topo)
-2. Header: nome da loja (em texto estilizado, não um logo copiado), 3 ou 4 links e botão WhatsApp
-3. Hero: eyebrow, título grande, 1 frase, 2 botões, e um detalhe visual (forma SVG, gradiente, marquee)
+2. Header transparente sobre o hero, que fica sólido ao rolar: nome da loja em texto, links e botão WhatsApp
+3. **Hero cinematográfico:** foto horizontal do segmento em tela cheia, com zoom lento e degradê escuro.
+   Nome da loja gigante embaixo à esquerda, frase curta + botões à direita (empilha no celular)
 4. Marquee de serviços/produtos
-5. Sobre: 2 ou 3 frases com informações públicas; se não houver, texto genérico do segmento sem inventar fatos
-6. Serviços/produtos em cards (genéricos do segmento quando não houver dados, sem preços)
-7. "Como funciona" ou diferenciais, em 3 passos numerados (01, 02, 03), estilo unseen/rive
-8. Horário e endereço (só se forem públicos), com mapa do Google incorporado pelo endereço
-9. CTA final grande: "Vamos conversar?" + WhatsApp + Instagram
-10. Rodapé simples + botão WhatsApp flutuante
+5. Sobre: texto + foto vertical com parallax e efeito cortina
+6. **Vitrine:** foto que começa pequena com cantos arredondados e cresce até ocupar a tela conforme
+   a rolagem; uma frase de impacto aparece por cima no final
+7. Serviços/produtos em cards com foto (zoom no hover)
+8. Galeria horizontal de fotos (arrasta no celular)
+9. "Como funciona" em 3 passos numerados
+10. Horário, endereço e mapa (só dados públicos)
+11. CTA final sobre foto escurecida: "Vamos conversar?" + WhatsApp + Instagram
+12. Rodapé + botão WhatsApp flutuante
+
+Pode remover ou reordenar uma seção quando não fizer sentido para a loja, mas mantenha hero,
+vitrine, cards com foto e CTA final.
 
 ---
 
-## 4. Movimento (copie o padrão do `_base/index.html`)
+## 4. Imagens
 
-- Revelar ao rolar: `IntersectionObserver` adiciona `.in`; elementos sobem 24 px e aparecem em 600 ms.
-- Título do hero entra palavra por palavra (atraso de 60 ms entre palavras).
-- Marquee em CSS puro (`@keyframes` com `translateX(-50%)` e o conteúdo duplicado).
-- Hover em cards: subir 4 px e realçar a borda; em botões, a seta anda 4 px.
-- Loader com contador de porcentagem (estilo eszterbial) é opcional e deve durar no máximo 0,8 s.
-- `@media (prefers-reduced-motion: reduce)` desliga tudo isso.
+Veja `_base/IMAGENS.md`: banco de fotos testadas por segmento, como montar as URLs e como buscar
+fotos novas. Escolha fotos que conversem entre si (mesma luz e paleta) e com a cor da loja.
 
 ---
 
@@ -95,6 +104,8 @@ Varie entre as direções e as fontes de um dia para o outro. Dois demos do mesm
 
 - [ ] Abre bem em 375 px e em 1440 px, sem rolagem horizontal
 - [ ] Faixa de demonstração e `noindex` presentes
-- [ ] Nenhuma foto, logo ou texto copiado; nenhum dado inventado
+- [ ] Pelo menos 6 fotos do Pexels, todas abrindo (status 200), nenhuma do Instagram/Google
+- [ ] Nenhum logo ou texto copiado; nenhum dado inventado
+- [ ] Hero, vitrine e CTA final legíveis (texto branco sobre foto com degradê)
 - [ ] Links de WhatsApp (`https://wa.me/55DDDNUMERO`) e Instagram corretos
 - [ ] Direção (A/B/C) e fontes diferentes dos outros demos do mesmo dia
