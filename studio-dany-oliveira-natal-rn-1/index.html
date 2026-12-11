@@ -211,6 +211,19 @@
     .cards .card:not(:first-child) .card-foto{aspect-ratio:auto;height:100%}
     .cards .card:not(:first-child) .card-txt{align-self:end}
   }
+  /* Assinatura unica da loja */
+  .assin-es{--cor:#C97B84;background:var(--fundo-2)}
+  .es-grid{display:grid;gap:40px;align-items:center}
+  .es-dedos{display:flex;justify-content:center;align-items:flex-end;gap:14px;height:360px;padding:30px 20px 0;overflow:hidden;border-radius:var(--raio);background:radial-gradient(60% 60% at 50% 75%,color-mix(in srgb,var(--cor) 30%,transparent),transparent 70%),var(--card);border:1px solid var(--linha)}
+  .es-dedos i{width:clamp(48px,12vw,66px);background:linear-gradient(90deg,#dcae90,#f1cfb6 45%,#d9a98a);border-radius:40px 40px 0 0;position:relative}
+  .es-dedos i:nth-child(1){height:62%}.es-dedos i:nth-child(2){height:84%}.es-dedos i:nth-child(3){height:78%}.es-dedos i:nth-child(4){height:58%}
+  .es-dedos i::before{content:"";position:absolute;left:16%;right:16%;top:12px;height:72px;border-radius:26px 26px 12px 12px;background:var(--cor);box-shadow:inset -5px -6px 0 rgba(0,0,0,.1),inset 6px 6px 0 rgba(255,255,255,.3);transition:background .45s}
+  .es-cores{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+  .es-cores button{font:inherit;font-size:14px;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border:1px solid var(--linha);border-radius:999px;background:var(--card);color:var(--texto);cursor:pointer;transition:box-shadow .2s}
+  .es-cores button::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .es-cores button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--marca)}
+  .es-txt{color:var(--suave);max-width:44ch;margin-top:18px}
+  @media (min-width:821px){.es-grid{grid-template-columns:1fr 1fr;gap:72px}}
 </style>
 </head>
 <body data-direcao="a">
@@ -256,6 +269,27 @@
       <span>Manicure</span><span>Pedicure</span><span>Esmaltação</span><span>Cuidado com as unhas</span><span>Hora marcada</span><span>Manicure</span><span>Pedicure</span><span>Esmaltação</span><span>Cuidado com as unhas</span><span>Hora marcada</span>
     </div>
   </div>
+
+  <!-- assinatura -->
+  <section class="bloco assin-es" aria-labelledby="es-t">
+    <div class="wrap es-grid">
+      <div class="es-dedos rv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div>
+        <p class="num rv">Cartela de cores</p>
+        <h2 id="es-t" class="rv">Qual cor <em>hoje?</em></h2>
+        <p class="es-txt rv">Toque numa cor para ver nas unhas. Depois é só mandar a escolhida no WhatsApp e marcar o horário.</p>
+        <div class="es-cores rv" role="group" aria-label="Cores de esmalte">
+          <button type="button" style="--c:#D9A58B" data-cor="#D9A58B" aria-pressed="false">Nude</button>
+          <button type="button" style="--c:#C97B84" data-cor="#C97B84" aria-pressed="true">Rosé</button>
+          <button type="button" style="--c:#B3122E" data-cor="#B3122E" aria-pressed="false">Vermelho</button>
+          <button type="button" style="--c:#5E1A2B" data-cor="#5E1A2B" aria-pressed="false">Vinho</button>
+          <button type="button" style="--c:#A58BC6" data-cor="#A58BC6" aria-pressed="false">Lilás</button>
+          <button type="button" style="--c:#F4ECE6" data-cor="#F4ECE6" aria-pressed="false">Francesinha</button>
+        </div>
+        <a class="btn es-cta" href="https://wa.me/5584999204139?text=Oi%2C%20Dany!%20Quero%20agendar%20unhas%20na%20cor%20Ros%C3%A9." target="_blank" rel="noopener">Agendar com essa cor →</a>
+      </div>
+    </div>
+  </section>
 
   <section class="bloco" id="sobre">
     <div class="wrap sobre">
@@ -413,6 +447,12 @@
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();lenis.scrollTo(alvo,{offset:-90})}}));
   }
+</script>
+
+<script>
+(()=>{const s=document.querySelector('.assin-es');if(!s)return;const bs=s.querySelectorAll('[data-cor]'),a=s.querySelector('.es-cta');
+bs.forEach(b=>b.addEventListener('click',()=>{s.style.setProperty('--cor',b.dataset.cor);bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+a.href='https://wa.me/5584999204139?text='+encodeURIComponent('Oi, Dany! Quero agendar unhas na cor '+b.textContent.trim()+'.');}));})();
 </script>
 </body>
 </html>

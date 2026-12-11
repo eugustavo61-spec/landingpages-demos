@@ -211,6 +211,25 @@
     .cards .card:not(:first-child) .card-foto{aspect-ratio:auto;height:100%}
     .cards .card:not(:first-child) .card-txt{align-self:end}
   }
+  /* Assinatura unica da loja */
+  .assin-cp{background:var(--fundo-2)}
+  .cp-grid{display:grid;gap:40px;align-items:center}
+  .cp-palco{display:grid;place-items:center;min-height:400px;border-radius:var(--raio);background:radial-gradient(55% 55% at 50% 60%,rgba(155,209,75,.28),transparent 70%),var(--fundo)}
+  .cp-copo{width:230px;height:300px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:rgba(91,30,107,.12);display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+  .cp-copo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(255,255,255,.18));pointer-events:none}
+  .cp-copo span{display:block;height:0;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+  .cp-copo span.on{height:30px}
+  .cp-copo .cp-acai{height:150px;background:radial-gradient(circle at 30% 30%,#7a2f8c,#4a1757)}
+  .cp-copo [data-c="po"]{background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/9px 8px,#E9DFCB}
+  .cp-copo [data-c="granola"]{background:radial-gradient(circle,#8A5A2B 3px,transparent 3.5px) 0 0/14px 12px,#C9944F}
+  .cp-copo [data-c="banana"]{background:radial-gradient(circle,#F4D35E 9px,#E9C04A 9.5px,transparent 10.5px) 0 50%/30px 30px,#FBEFC2}
+  .cp-copo [data-c="morango"]{background:radial-gradient(ellipse 10px 8px,#E0464E 90%,transparent) 0 50%/26px 30px,#F7C9C6}
+  .cp-copo [data-c="condensado"]{background:repeating-linear-gradient(135deg,#F3E3C3 0 8px,#EAD3A6 8px 14px)}
+  .cp-op{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+  .cp-op button{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--marca);background:transparent;color:var(--marca);cursor:pointer}
+  .cp-op button[aria-pressed="true"]{background:var(--marca);color:#fff}
+  .cp-txt{color:var(--suave);max-width:44ch;margin-top:16px}
+  @media (min-width:821px){.cp-grid{grid-template-columns:1fr 1fr;gap:72px}}
 </style>
 </head>
 <body data-direcao="c">
@@ -256,6 +275,26 @@
       <span>Açaí cremoso</span><span>Copos</span><span>Barca</span><span>Para levar</span><span>Pedidos pelo WhatsApp</span><span>Açaí cremoso</span><span>Copos</span><span>Barca</span><span>Para levar</span><span>Pedidos pelo WhatsApp</span>
     </div>
   </div>
+
+  <!-- assinatura -->
+  <section class="bloco assin-cp" aria-labelledby="cp-t">
+    <div class="wrap cp-grid">
+      <div class="cp-palco rv" aria-hidden="true"><div class="cp-copo"><span data-c="condensado"></span><span data-c="morango"></span><span data-c="banana"></span><span data-c="granola"></span><span data-c="po"></span><span class="cp-acai"></span></div></div>
+      <div>
+        <p class="num rv">Do seu jeito</p>
+        <h2 id="cp-t" class="rv">Monte o <em>seu copo</em></h2>
+        <p class="cp-txt rv">Toque nos acompanhamentos e veja o copo ganhar camadas. Depois o pedido vai pronto pro WhatsApp. Opções ilustrativas: confirme as do dia com a loja.</p>
+        <div class="cp-op rv" role="group" aria-label="Acompanhamentos">
+          <button type="button" data-c="po" aria-pressed="false">Leite em pó</button>
+          <button type="button" data-c="granola" aria-pressed="false">Granola</button>
+          <button type="button" data-c="banana" aria-pressed="false">Banana</button>
+          <button type="button" data-c="morango" aria-pressed="false">Morango</button>
+          <button type="button" data-c="condensado" aria-pressed="false">Leite condensado</button>
+        </div>
+        <a class="btn cp-cta" href="https://wa.me/5532991973571?text=Oi!%20Quero%20pedir%20um%20a%C3%A7a%C3%AD." target="_blank" rel="noopener">Pedir no WhatsApp →</a>
+      </div>
+    </div>
+  </section>
 
   <section class="bloco" id="sobre">
     <div class="wrap sobre">
@@ -412,6 +451,14 @@
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();lenis.scrollTo(alvo,{offset:-90})}}));
   }
+</script>
+
+<script>
+(()=>{const s=document.querySelector('.assin-cp');if(!s)return;const bs=s.querySelectorAll('.cp-op [data-c]'),a=s.querySelector('.cp-cta');
+const upd=()=>{const on=[...bs].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent.trim().toLowerCase());
+a.href='https://wa.me/5532991973571?text='+encodeURIComponent('Oi! Quero pedir um açaí'+(on.length?' com '+on.join(', '):'')+'.');};
+bs.forEach(b=>b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);
+s.querySelector('.cp-copo [data-c="'+b.dataset.c+'"]').classList.toggle('on',v);upd();}));})();
 </script>
 </body>
 </html>

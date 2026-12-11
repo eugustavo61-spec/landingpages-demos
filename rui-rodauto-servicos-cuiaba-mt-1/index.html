@@ -211,6 +211,24 @@
     .cards .card:not(:first-child) .card-foto{aspect-ratio:auto;height:100%}
     .cards .card:not(:first-child) .card-txt{align-self:end}
   }
+  /* Assinatura unica da loja */
+  .assin-os{position:relative;background:var(--fundo-2)}
+  .assin-os::before,.assin-os::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(-45deg,var(--acento) 0 18px,#0E0E0E 18px 36px)}
+  .assin-os::before{top:0}.assin-os::after{bottom:0}
+  .os-grid{display:grid;gap:44px;align-items:center}
+  .os-ficha{background:#0E0E0E;border:1px solid var(--linha);padding:24px;box-shadow:14px 14px 0 var(--marca);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .os-topo{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:12px;margin-bottom:16px;color:var(--suave)}
+  .os-topo b{color:var(--acento);font-weight:500}
+  .os-ficha ol{list-style:none;display:grid;gap:8px;counter-reset:os}
+  .os-ficha li{counter-increment:os;display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:#1B1B1B;font-size:14px;border-left:4px solid #333;opacity:.45;transition:opacity .4s,border-color .4s}
+  .os-ficha li::before{content:"0" counter(os);color:var(--suave);margin-right:10px}
+  .os-ficha li span{flex:1}
+  .os-ficha li em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .os-ficha li.feito{opacity:1;border-left-color:#3ECF6E}
+  .os-ficha li.agora{opacity:1;border-left-color:var(--acento);background:#2A2618}
+  .os-txt{color:var(--suave);max-width:44ch;margin:18px 0 28px}
+  .os-avancar{font:inherit;margin-top:14px;width:100%;padding:12px;background:var(--acento);color:#000;border:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,0 100%)}
+  @media (min-width:821px){.os-grid{grid-template-columns:1fr 1fr;gap:80px}}
 </style>
 </head>
 <body data-direcao="b">
@@ -256,6 +274,29 @@
       <span>Serviços automotivos</span><span>Manutenção</span><span>Diagnóstico</span><span>Orçamento pelo WhatsApp</span><span>Parque Ohara</span><span>Serviços automotivos</span><span>Manutenção</span><span>Diagnóstico</span><span>Orçamento pelo WhatsApp</span><span>Parque Ohara</span>
     </div>
   </div>
+
+  <!-- assinatura -->
+  <section class="bloco assin-os" aria-labelledby="os-t">
+    <div class="wrap os-grid">
+      <div>
+        <p class="num rv">Sem surpresa</p>
+        <h2 id="os-t" class="rv">Do diagnóstico <em>à entrega</em></h2>
+        <p class="os-txt rv">Você conta o problema, recebe a orientação e só aprova o serviço depois de saber o que vai ser feito. Toque em "avançar" e veja o caminho do seu carro na oficina.</p>
+        <a class="btn rv" href="https://wa.me/5565992263017" target="_blank" rel="noopener">Pedir orçamento →</a>
+      </div>
+      <div class="os-ficha rv">
+        <div class="os-topo"><span>Ficha de serviço · exemplo</span><b>Rui Rodauto</b></div>
+        <ol>
+          <li class="agora"><span>Conversa e recepção</span><em>agora</em></li>
+          <li><span>Diagnóstico</span><em>a seguir</em></li>
+          <li><span>Orçamento aprovado por você</span><em>a seguir</em></li>
+          <li><span>Serviço</span><em>a seguir</em></li>
+          <li><span>Entrega e teste</span><em>a seguir</em></li>
+        </ol>
+        <button type="button" class="os-avancar">Avançar etapa →</button>
+      </div>
+    </div>
+  </section>
 
   <section class="bloco" id="sobre">
     <div class="wrap sobre">
@@ -412,6 +453,12 @@
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();lenis.scrollTo(alvo,{offset:-90})}}));
   }
+</script>
+
+<script>
+(()=>{const s=document.querySelector('.assin-os');if(!s)return;const li=[...s.querySelectorAll('.os-ficha li')],b=s.querySelector('.os-avancar');let k=0;
+b.addEventListener('click',()=>{k=(k+1)%(li.length+1);li.forEach((l,i)=>{l.className=i<k?'feito':i===k?'agora':'';l.querySelector('em').textContent=i<k?'feito':i===k?'agora':'a seguir';});
+b.textContent=k===li.length?'Carro entregue · recomeçar':'Avançar etapa →';});})();
 </script>
 </body>
 </html>

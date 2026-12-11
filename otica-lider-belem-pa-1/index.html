@@ -211,6 +211,16 @@
     .cards .card:not(:first-child) .card-foto{aspect-ratio:auto;height:100%}
     .cards .card:not(:first-child) .card-txt{align-self:end}
   }
+  /* Assinatura unica da loja */
+  .assin-sn{background:var(--fundo-2)}
+  .sn-grid{display:grid;gap:48px;align-items:center}
+  .sn-txt{color:var(--suave);max-width:42ch;margin:20px 0 28px}
+  .sn-quadro{background:#fff;border:1px solid var(--linha);padding:44px 20px 36px;text-align:center;font-family:var(--fonte-titulo);color:var(--marca);box-shadow:0 30px 70px rgba(31,58,95,.14);position:relative}
+  .sn-quadro::before{content:"";position:absolute;inset:12px;border:1px solid rgba(31,58,95,.12);pointer-events:none}
+  .sn-quadro span{display:block;font-size:calc(var(--t) * clamp(84px,13vw,170px));line-height:1.18;letter-spacing:.2em;font-weight:700;padding-left:.2em}
+  .sn-quadro span:last-child{color:var(--acento)}
+  .sn-quadro small{display:block;margin-top:18px;font-family:var(--fonte-texto);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+  @media (min-width:821px){.sn-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body data-direcao="a">
@@ -256,6 +266,22 @@
       <span>Armações</span><span>Lentes de grau</span><span>Óculos de sol</span><span>Ajustes</span><span>Atendimento pelo WhatsApp</span><span>Armações</span><span>Lentes de grau</span><span>Óculos de sol</span><span>Ajustes</span><span>Atendimento pelo WhatsApp</span>
     </div>
   </div>
+
+  <!-- assinatura -->
+  <section class="bloco assin-sn" aria-labelledby="sn-t">
+    <div class="wrap sn-grid">
+      <div>
+        <p class="num rv">Teste rápido</p>
+        <h2 id="sn-t" class="rv">Consegue ler <em>a última</em> linha?</h2>
+        <p class="sn-txt rv">Se a vista anda cansada ou o grau parece fraco, é hora de passar na Ótica Líder. Traga sua receita e escolha a armação com calma, em Fátima.</p>
+        <a class="btn rv" href="https://wa.me/5591981247967" target="_blank" rel="noopener">Falar no WhatsApp →</a>
+      </div>
+      <div class="sn-quadro rv" aria-hidden="true">
+        <span style="--t:1">E</span><span style="--t:.7">F P</span><span style="--t:.5">T O Z</span><span style="--t:.36">L P E D</span><span style="--t:.26">P E C F D</span><span style="--t:.18">E D F C Z P</span><span style="--t:.13">ÓTICA LÍDER</span>
+        <small>Brincadeira, não substitui exame com profissional</small>
+      </div>
+    </div>
+  </section>
 
   <section class="bloco" id="sobre">
     <div class="wrap sobre">

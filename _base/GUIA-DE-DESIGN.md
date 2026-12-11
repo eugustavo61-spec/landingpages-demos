@@ -139,3 +139,31 @@ fotos novas. Escolha fotos que conversem entre si (mesma luz e paleta) e com a c
 4. **1 CTA principal por tela** (WhatsApp). O secundário ("Como chegar", Instagram) sempre com menos peso visual.
 5. **Código mínimo:** antes de acrescentar algo, pergunte se precisa existir, se o `_base` já resolve ou se
    HTML/CSS nativo resolve. Nada de biblioteca nova além das que o `_base` já usa.
+
+---
+
+## 8. Elemento assinatura (obrigatório em todo demo, desde 11/12/2026)
+
+Todo demo precisa de **uma seção que só aquela loja teria**: um elemento visual (e, se der, interativo)
+feito em CSS/SVG puro, ligado ao segmento. É o que faz o dono pensar "isso foi feito pra mim".
+Insira logo depois do marquee (antes de `#sobre`), usando as variáveis da página (--marca, --acento,
+fontes) e terminando com o botão de WhatsApp. Se for interativo, o link do WhatsApp leva a escolha do
+cliente no texto (`?text=`). Nunca repita a mesma assinatura em dois demos do mesmo dia.
+
+Exemplos já feitos (veja o código nas pastas de 11/12):
+- **Ótica:** tabela de exame de vista (letras diminuindo, última linha com o nome da loja).
+- **Manicure/esmalteria:** cartela de esmaltes; tocar na cor pinta as unhas desenhadas em CSS.
+- **Açaí/sorveteria:** "monte seu copo": cada acompanhamento escolhido vira uma camada no copo.
+- **Pet shop:** ficha do pet; o visitante digita o nome do bichinho e a ficha se preenche.
+- **Oficina:** ficha de serviço com faixa zebrada; botão "avançar etapa" mostra o caminho do carro.
+
+Ideias para outros segmentos: barbearia (tabela de preços pontilhada estilo antigo ou poste de barbeiro
+girando), hamburgueria (hambúrguer em camadas de CSS), confeitaria (fatia de bolo em SVG + carimbo
+"feito hoje"), mercadinho (ofertas em grade bento com etiqueta de preço), academia (cronômetro de treino
+ou barra de carga), papelaria (lista de material que se marca), moda (provador com troca de cor da peça),
+pilates (contador de respiração), materiais de construção (calculadora simples de quantidade).
+Referência visual de identidade forte por segmento: https://eugustavo61-spec.github.io/portfolio-gustavo/modelos/index.html
+
+Regras: nada inventado (sem preços, prazos ou serviços que a loja não divulga; quando ilustrativo,
+diga "opções ilustrativas"), acessível (botões reais, `aria-pressed`, contraste AA) e sem rolagem
+horizontal em 375 px.
