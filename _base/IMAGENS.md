@@ -44,7 +44,7 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 **Hamburgueria / lanchonete:** 12034622, 17933016, 14516856, 17518459, 21820165, 18713429, 1199960
 
-**Manicure / esmalteria / estética:** 19239100, 14267564, 14267567, 29877720
+**Manicure / esmalteria / estética:** 19239100, 14267564, 14267567, 29877720, 3997379, 3997385, 3997386, 3997388, 3997391 (verticais, mãos e esmaltação), 704815 (vertical, unhas verdes)
 
 **Pet shop / banho e tosa:** 6131163, 6222967, 485294 (horizontais) · 6131155, 6131156, 6131157, 6131158, 6131159, 6131161, 6131162 (verticais)
 
