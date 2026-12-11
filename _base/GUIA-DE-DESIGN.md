@@ -123,3 +123,19 @@ fotos novas. Escolha fotos que conversem entre si (mesma luz e paleta) e com a c
 - **Fontes com personalidade (espírito do Uncut, mas pelo Google Fonts):** Bricolage Grotesque,
   Unbounded, Syne, Familjen Grotesk, Big Shoulders Display, Anton, Bebas Neue, Archivo, Sora,
   Space Grotesk, Outfit, Fraunces e Instrument Serif (itálicos). Varie entre os demos do dia.
+
+---
+
+## 7. Regras novas (11/12/2026, skill design-sites): fugir da "cara de site de IA"
+
+1. **Cards em bento, não 3 iguais.** O `_base` já traz a seção de serviços com 1 card grande em destaque
+   (o carro-chefe da loja) e 2 menores ao lado, com foto à esquerda. Coloque o serviço principal como 1º card.
+   No celular os cards continuam empilhados.
+2. **Ritmo variado entre seções.** Não repita o mesmo padrão de layout (título + 3 colunas iguais) em seções
+   seguidas. Alterne: foto grande, lista, colunas assimétricas, faixa de texto.
+3. **Evite os sinais de IA:** emojis como ícones no site, gradiente roxo/azul genérico, tudo centralizado,
+   textos vagos ("soluções inovadoras", "qualidade e excelência"). Escreva frases concretas do segmento
+   e do bairro (o que a loja faz, para quem, onde).
+4. **1 CTA principal por tela** (WhatsApp). O secundário ("Como chegar", Instagram) sempre com menos peso visual.
+5. **Código mínimo:** antes de acrescentar algo, pergunte se precisa existir, se o `_base` já resolve ou se
+   HTML/CSS nativo resolve. Nada de biblioteca nova além das que o `_base` já usa.

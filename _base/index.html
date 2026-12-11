@@ -197,6 +197,19 @@
     .vitrine{height:auto}.vitrine-cola{position:relative}
     .vitrine-img{--s:1;--r:0}.vitrine-texto{--o:1}
   }
+  /* Bento (skill design-sites): 1 card em destaque + 2 menores, em vez de 3 cards iguais */
+  @media (min-width:821px){
+    .cards{grid-template-columns:1.55fr 1fr;grid-template-rows:repeat(2,minmax(250px,auto))}
+    .cards .card-foto{position:relative}
+    .cards .card-foto img{position:absolute;inset:0}
+    .cards .card:first-child{grid-row:span 2;display:flex;flex-direction:column}
+    .cards .card:first-child .card-foto{aspect-ratio:auto;flex:1;min-height:0}
+    .cards .card:first-child .card-txt{padding:30px 32px 34px}
+    .cards .card:first-child h3{font-size:clamp(26px,2.4vw,34px)}
+    .cards .card:not(:first-child){display:grid;grid-template-columns:46% 1fr}
+    .cards .card:not(:first-child) .card-foto{aspect-ratio:auto;height:100%}
+    .cards .card:not(:first-child) .card-txt{align-self:end}
+  }
 </style>
 </head>
 <body data-direcao="a">
