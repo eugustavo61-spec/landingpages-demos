@@ -26,11 +26,11 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 **Açaí / sorveteria / lanches saudáveis:** 6637835, 8230020, 8230032, 12273052, 37789425, 29173451, 2173772
 
-**Papelaria / material escolar:** 998591, 28503362, 28503352, 236111, 998587, 998592
+**Papelaria / material escolar:** 998591, 236111, 998587, 998592, 53874, 5088017, 1925536, 3059747 (horizontais) · 5088188 (vertical, crianças com livros). Em 53874 aparece uma marca pequena e discreta num estojo, no canto inferior. Evite 28503362 e 28503352 (adesivo de marca no caderno).
 
 **Ótica:** 5766609, 5201993, 5201936, 5202049, 5201931, 5621834
 
-**Barbearia:** 3998395, 1813272, 9992820, 19028071, 7697319, 4351726, 9690289. Evite 9992820 (avental com nome de outra barbearia).
+**Barbearia:** 3998395, 1813272, 9992820, 19028071, 7697319, 4351726, 9690289, 1805600, 1319460, 1453005, 897262, 7518734, 7518738 (horizontais) · 2076930, 2040189, 3998429, 3998419 (verticais). Evite 9992820 (avental com nome de outra barbearia), 1570806 (máquinas com marca), 7697388 (cartaz de preços de outra barbearia) e 1813272 em tela cheia (placas de marcas na parede).
 
 **Salão de beleza / cabelo:** 20224385, 20894394, 7750115, 7755663
 
