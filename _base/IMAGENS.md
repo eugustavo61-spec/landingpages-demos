@@ -38,13 +38,15 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 **Bolos / confeitaria (bolos e tortas, sem pão):** 291528, 132694, 140831, 2144112, 3026804, 806363, 433527 (horizontais) · 1854652, 1721932, 4110003, 3992133, 6133309, 2067396 (verticais). Na lista de padaria acima, evite 3341067 (letreiro de outra loja na vitrine).
 
-**Oficina mecânica / autopeças:** 15489247, 8985517, 3807799, 39062395, 37809582, 30587049
+**Oficina mecânica / autopeças:** 15489247, 8985517, 3807799, 39062395, 37809582, 30587049, 4489702, 4116193, 3806249, 5835359, 2244746, 7568433, 6870332 (horizontais). Evite 15489247 em destaque (marca da ferramenta aparece grande), 3642618 (marca na pinça de freio), 13065690 (frasco de óleo com marca) e 4480505 (placas de marcas na parede).
 
 **Moda / boutique / roupas:** 5490970, 3965545, 8306375, 1884583, 5418897, 5531541
 
 **Hamburgueria / lanchonete:** 12034622, 17933016, 14516856, 17518459, 21820165, 18713429, 1199960
 
 **Manicure / esmalteria / estética:** 19239100, 14267564, 14267567, 29877720, 3997379, 3997385, 3997386, 3997388, 3997391 (verticais, mãos e esmaltação), 704815 (vertical, unhas verdes)
+
+**Clínica de estética / cuidados faciais:** 3985338, 3985329, 3985360, 3985327, 3738349, 3757952, 3764568, 5240677 (horizontais) · 4586713, 5128233, 6663571, 5069432, 3865676, 7582563, 3762879 (verticais)
 
 **Pet shop / banho e tosa:** 6131163, 6222967, 485294 (horizontais) · 6131155, 6131156, 6131157, 6131158, 6131159, 6131161, 6131162 (verticais)
 
