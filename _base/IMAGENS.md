@@ -24,6 +24,8 @@ https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysr
 
 **Academia / crossfit / musculação:** 19722863, 40371848, 9545914, 40371838, 40371847, 3757370 (horizontais) · 39259261, 30284373, 31849596, 6389856, 29526371, 29526372, 4162485, 3757943, 35649992, 2475875 (verticais)
 
+Mais fotos de academia sem marca visível (testadas em 14/12/2026): 1229356 (rosca com halter, P&B escuro), 1552252 (barra no chão, escuro), 2294361 (funcional no tapete), 4162451 (prateleira de halteres) (horizontais). **Evite** 19722863 (boné com logo de marca esportiva), 30284373 (marca na anilha), 31849596 (logo de marca no short), 39259261 (texto de marca no short), 703012 (marca na anilha), 1552242 (letreiro de outra academia ao fundo) e 9545914 (marca no aparelho).
+
 **Açaí / sorveteria / lanches saudáveis:** 6637835, 8230020, 8230032, 12273052, 37789425, 29173451, 2173772
 
 **Papelaria / material escolar:** 998591, 236111, 998587, 998592, 53874, 5088017, 1925536, 3059747 (horizontais) · 5088188 (vertical, crianças com livros). Em 53874 aparece uma marca pequena e discreta num estojo, no canto inferior. Evite 28503362 e 28503352 (adesivo de marca no caderno).
