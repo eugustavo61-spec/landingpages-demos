@@ -52,6 +52,8 @@ Mais fotos de academia sem marca visível (testadas em 14/12/2026): 1229356 (ros
 
 **Pet shop / banho e tosa:** 6131163, 6222967, 485294 (horizontais) · 6131155, 6131156, 6131157, 6131158, 6131159, 6131161, 6131162 (verticais)
 
+**Pet shop sem banho e tosa (cães e gatos, rações, acessórios) — testadas em 15/12/2026:** 1108099 (dois filhotes na grama), 1254140 (cão na trilha, mata escura), 2253275 (golden sorrindo), 333083 (pastor-alemão na grama), 58997 (corgi andando), 7210754 (passeador com vários cães), 7788657 (pata na mão), 2607544 (cão branco de óculos rosa), 1404819 (gatinho em fundo amarelo), 617278 (gato de olhos verdes, escuro), 127028 (gatinho cinza), 774731 (gato cinza em pé), 2061057 (gatinho na cama), 1661179 (periquito verde) (horizontais) · 1170986 (gato laranja na janela), 2071882 (gato malhado, fundo escuro), 320014 (gato espiando), 1458916 (filhote preto e branco), 3687770 (lulu), 1741205 (gato de lenço), 3361739 (cão branco), 1390361 (cavalier), 825947 (cão P&B) (verticais). As fotos 6131155 a 6131163 da lista acima mostram banho e tosa: use só se a loja oferece esse serviço. Evite 1350593 (cirurgia), 6568501 (placa com texto) e 5731866 (fantasia de enfermeira, sugere veterinário).
+
 **Pilates / fisioterapia / estúdio:** 36833354, 11036670, 18136885, 25596671 (horizontais) · 25599821, 33360086 (verticais). Não use 31509827 e 31509828: aparece o logo de outro estúdio.
 
 **Lutas / muay thai / boxe:** 5750838, 2628210, 5750947, 40362308 (horizontais) · 8612586 (vertical)
