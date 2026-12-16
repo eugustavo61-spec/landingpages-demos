@@ -36,6 +36,8 @@ Mais fotos de academia sem marca visível (testadas em 14/12/2026): 1229356 (ros
 
 **Salão de beleza / cabelo:** 20224385, 20894394, 7750115, 7755663
 
+Mais fotos de salão sem marca visível (testadas em 16/12/2026): 3065209 (babyliss em cabelo ruivo, claro), 3065171 (cachos sendo modelados), 3993320 (cabeleireira em salão escuro), 7750114 (salão claro vazio), 973402 (secador, escova e pente, flat-lay), 7755218 (manicure), 3992874 (tesouras na bancada de madeira) (horizontais) · 7755508 (salão rosa claro), 3993133 (salão escuro com espelhos iluminados), 3993449 e 3993444 (lavagem com espuma), 3992870 (tesouras na bancada, vertical) (verticais). Evite 3993310 e 3993463 (texto de marca na capa) e 3993398 (produtos com marca).
+
 **Padaria / confeitaria:** 3341067, 27165968, 33574700, 30826792, 37421221, 20140442
 
 **Bolos / confeitaria (bolos e tortas, sem pão):** 291528, 132694, 140831, 2144112, 3026804, 806363, 433527 (horizontais) · 1854652, 1721932, 4110003, 3992133, 6133309, 2067396 (verticais). Na lista de padaria acima, evite 3341067 (letreiro de outra loja na vitrine).
